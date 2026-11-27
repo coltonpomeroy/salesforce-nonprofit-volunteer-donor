@@ -8,6 +8,18 @@ Built by Sooner Tech Solutions, https://soonertechsolutions.com
 
 > All programs, supporters, shifts, gifts, and numbers in this repo, its scripts, and its screenshots are **fictional sample data** created for the demo.
 
+![Nonprofit Hub dashboard showing fictional sample data](docs/screenshots/nonprofit-dashboard.png)
+
+*The Nonprofit Hub dashboard in a Developer Edition org: 12 months of fictional sample volunteer hours, giving, upcoming shifts, and top volunteers.*
+
+![Lower half of the Nonprofit Hub dashboard, fictional sample data](docs/screenshots/nonprofit-dashboard-2.png)
+
+*The rest of the same dashboard: upcoming shifts filled vs open, top volunteers by hours, and lapsed donors to call. Fictional sample data only.*
+
+![Contact record with volunteer and donor rollups, fictional sample data](docs/screenshots/nonprofit-contact.png)
+
+*Harper Sample 08, a fictional sample supporter, with the Volunteer and Donor Summary: 9 volunteer hours, 4 shifts attended, Active donor status, $505 lifetime giving, and 14 gifts.*
+
 ## What it does
 
 | Feature | How it works |
@@ -118,7 +130,19 @@ npm run lint:apex    # Apex parse and format check
 
 ## Screenshots
 
-Screenshots from the demo org live in [`docs/screenshots`](docs/screenshots). They show fictional sample data only.
+All screenshots show fictional sample data from the demo org.
+
+- [Dashboard](docs/screenshots/nonprofit-dashboard.png): volunteer hours, active volunteers, fill rate, total giving, donor retention, and giving by month.
+- [Dashboard, continued](docs/screenshots/nonprofit-dashboard-2.png): upcoming shifts, top volunteers, and lapsed donors.
+- [Contact record](docs/screenshots/nonprofit-contact.png): Harper Sample 08 with volunteer and donor rollup fields.
+
+## More Sooner Tech Salesforce demos
+
+These three apps are standalone SFDX projects. They can run in the same Developer Edition org, and each has its own repo, tests, and clearly labeled fictional sample data.
+
+- [Brokerage Speed to Lead](https://github.com/coltonpomeroy/salesforce-speed-to-lead): Routes inbound real estate leads to the right agent, times first response, and escalates the ones nobody has touched.
+- **Nonprofit Volunteer and Donor Hub** (this repo): Shift capacity and waitlists, volunteer hour rollups, gifts and recurring gifts, and donor status. No NPSP required.
+- [AI Lead Scoring with Agentforce](https://github.com/coltonpomeroy/salesforce-agentforce-lead-scoring): Explainable rule based scores, AI explanations and first touch drafts, and Agentforce agent actions.
 
 ## Want this for your nonprofit?
 
