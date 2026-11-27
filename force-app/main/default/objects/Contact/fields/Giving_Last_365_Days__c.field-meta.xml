@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Giving_Last_365_Days__c</fullName>
+    <label>Giving Last 365 Days</label>
+    <description>Received gifts in the last 365 days.</description>
+    <precision>16</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <type>Currency</type>
+</CustomField>

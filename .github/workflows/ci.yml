@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apex parses and is formatted
+        run: npm run lint:apex
+      - name: LWC unit tests
+        run: npm run test:unit
+      - name: Metadata converts cleanly
+        run: |
+          npm install --global @salesforce/cli
+          sf project convert source --source-dir force-app --output-dir /tmp/mdapi

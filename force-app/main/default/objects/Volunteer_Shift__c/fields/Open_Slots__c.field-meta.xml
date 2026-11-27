@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Slots__c</fullName>
+    <label>Open Slots</label>
+    <description>Capacity minus filled.</description>
+    <formula>IF(ISBLANK(Capacity__c), 0, MAX(Capacity__c - Filled__c, 0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>5</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

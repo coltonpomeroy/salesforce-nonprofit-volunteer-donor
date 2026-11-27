@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volunteer_Shift__c</fullName>
+    <label>Volunteer Shift</label>
+    <description>The shift.</description>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Volunteer_Shift__c</referenceTo>
+    <relationshipLabel>Volunteer Signups</relationshipLabel>
+    <relationshipName>Signups</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

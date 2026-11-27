@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Personal thank you note for a gift. Used from the thank you task.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Gift Thank You</name>
+    <style>none</style>
+    <subject>Thank you for your gift, {!Contact.FirstName}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

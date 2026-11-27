@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duration_Hours__c</fullName>
+    <label>Duration Hours</label>
+    <description>Shift length in hours.</description>
+    <formula>IF(OR(ISBLANK(Start__c), ISBLANK(End__c)), 0, ROUND((End__c - Start__c) * 24, 2))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>6</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

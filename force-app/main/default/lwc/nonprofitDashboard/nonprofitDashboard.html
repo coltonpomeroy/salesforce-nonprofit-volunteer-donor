@@ -1,0 +1,124 @@
+<template>
+    <lightning-card title="Nonprofit Hub" icon-name="standard:campaign">
+        <div slot="actions" class="actions">
+            <lightning-combobox
+                class="range"
+                label="Date range"
+                variant="label-hidden"
+                value={range}
+                options={rangeOptions}
+                onchange={handleRange}
+            ></lightning-combobox>
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={handleRefresh}></lightning-button-icon>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-text-color_error">{errorMessage}</div>
+            </template>
+
+            <template lwc:if={data}>
+                <div class="kpis">
+                    <template for:each={kpis} for:item="kpi">
+                        <div key={kpi.key} class="kpi">
+                            <div class="kpi_value">{kpi.value}</div>
+                            <div class="kpi_label">{kpi.label}</div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="grid">
+                    <section class="panel panel_wide">
+                        <h2 class="panel_title">Giving by month</h2>
+                        <p class="panel_sub">
+                            <span class="legend legend_one"></span>One time
+                            <span class="legend legend_rec"></span>Recurring ({recurringShare} of giving)
+                        </p>
+                        <div class="chart">
+                            <template for:each={months12} for:item="m">
+                                <div key={m.key} class="col" title={m.title}>
+                                    <div class="col_value">{m.totalText}</div>
+                                    <div class="col_bars">
+                                        <div class="seg seg_rec" style={m.recurringStyle}></div>
+                                        <div class="seg seg_one" style={m.oneTimeStyle}></div>
+                                    </div>
+                                    <div class="col_label">{m.label}</div>
+                                </div>
+                            </template>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <h2 class="panel_title">Upcoming shifts, filled vs open</h2>
+                        <template lwc:if={hasShifts}>
+                            <template for:each={shiftRows} for:item="s">
+                                <div key={s.id} class="shift">
+                                    <div class="shift_head">
+                                        <a href="#" data-id={s.id} onclick={handleOpen}>{s.name}</a>
+                                        <span class={s.openClass}>{s.openText}</span>
+                                        <template lwc:if={s.hasWaitlist}>
+                                            <span class="slds-badge slds-theme_warning">{s.waitlistText}</span>
+                                        </template>
+                                    </div>
+                                    <div class="shift_meta">{s.when} · {s.program}</div>
+                                    <div class="track"><div class={s.fillClass} style={s.fillStyle}></div></div>
+                                    <div class="shift_meta">{s.fillText} slots filled</div>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p>No shifts in the next 30 days.</p>
+                        </template>
+                    </section>
+
+                    <section class="panel">
+                        <h2 class="panel_title">Top volunteers by hours</h2>
+                        <template lwc:if={hasVolunteers}>
+                            <template for:each={volunteerRows} for:item="v">
+                                <div key={v.id} class="vol">
+                                    <a href="#" class="vol_name" data-id={v.id} onclick={handleOpen}>{v.name}</a>
+                                    <div class="track"><div class="fill fill_vol" style={v.barStyle}></div></div>
+                                    <div class="vol_value">{v.hoursText}</div>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p>No attended shifts in this window yet.</p>
+                        </template>
+
+                        <h2 class="panel_title slds-m-top_large">Lapsed donors to call</h2>
+                        <template lwc:if={hasDonors}>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Donor</th>
+                                        <th scope="col">Lifetime</th>
+                                        <th scope="col">Last gift</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={donorRows} for:item="d">
+                                        <tr key={d.id}>
+                                            <td><a href="#" data-id={d.id} onclick={handleOpen}>{d.name}</a></td>
+                                            <td>{d.lifetimeText}</td>
+                                            <td>{d.sinceText}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        <template lwc:else>
+                            <p>No lapsed donors. Nice.</p>
+                        </template>
+                    </section>
+                </div>
+            </template>
+        </div>
+        <div slot="footer" class="footer">
+            Built by <a href="https://soonertechsolutions.com" target="_blank" rel="noopener">Sooner Tech Solutions</a>
+        </div>
+    </lightning-card>
+</template>

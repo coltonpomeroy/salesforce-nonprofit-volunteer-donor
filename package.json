@@ -1,0 +1,17 @@
+{
+  "name": "salesforce-nonprofit-volunteer-donor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nonprofit Volunteer and Donor app for Salesforce. Built by Sooner Tech Solutions, https://soonertechsolutions.com",
+  "license": "MIT",
+  "scripts": {
+    "test:unit": "sfdx-lwc-jest",
+    "lint:apex": "prettier --plugin=prettier-plugin-apex --check \"force-app/**/*.{cls,trigger}\"",
+    "format": "prettier --plugin=prettier-plugin-apex --write \"force-app/**/*.{cls,trigger,js,html,css}\""
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.0.1",
+    "prettier": "^3.3.3",
+    "prettier-plugin-apex": "^2.1.5"
+  }
+}

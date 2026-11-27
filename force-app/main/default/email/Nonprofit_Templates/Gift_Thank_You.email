@@ -1,0 +1,8 @@
+Dear {!Contact.FirstName},
+
+Thank you for your gift. Because of supporters like you, our volunteers and programs can keep showing up for our neighbors.
+
+We will send a formal receipt for your records.
+
+With gratitude,
+{!User.FirstName} {!User.LastName}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program__c</fullName>
+    <label>Program</label>
+    <description>Program the gifts support.</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Program__c</referenceTo>
+    <relationshipLabel>Recurring Gifts</relationshipLabel>
+    <relationshipName>Recurring_Gifts</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B7A75</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Nonprofit Volunteer and Donor hub by Sooner Tech Solutions.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>Nonprofit Hub</label>
+    <navType>Standard</navType>
+    <tabs>Nonprofit_Dashboard</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>Program__c</tabs>
+    <tabs>Volunteer_Shift__c</tabs>
+    <tabs>Volunteer_Signup__c</tabs>
+    <tabs>Gift__c</tabs>
+    <tabs>Recurring_Gift__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

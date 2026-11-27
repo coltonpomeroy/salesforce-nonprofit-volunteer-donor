@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volunteer__c</fullName>
+    <label>Volunteer</label>
+    <description>The volunteer.</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Volunteer Signups</relationshipLabel>
+    <relationshipName>Volunteer_Signups</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
